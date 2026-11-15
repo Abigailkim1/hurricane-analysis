@@ -3,3 +3,4 @@ Our final project for GEOG 592 (GIS Programming) automating GIS processes for an
 
 ## Sources 
 IBTrACS API from https://github.com/levicowan-noaa/ibtracs
+To download, use %pip install git+https://github.com/levicowan/ibtracs
