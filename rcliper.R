@@ -1,1 +1,0 @@
-###R-CLIPR by storm
