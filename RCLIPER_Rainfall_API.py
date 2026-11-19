@@ -5,7 +5,7 @@ import pandas as pd
 import geopandas as gpd
 import matplotlib.pyplot as plt
 
-output_directory = "C:/Users/Tony/Documents/Fall2026/Geog592/hurricane-analysis" #CHANGE TO YOURS
+output_directory = "C:/Users/Tony/Documents/Fall2026/Geog592/hurricane-analysis/RCLIPER_Examples" #CHANGE TO YOURS
 storm_name = "HELENE"  # CHANGE STORM HERE
 storm_year = 2024  # CHANGE YEAR HERE
 output_file = f"{output_directory}/{storm_name.lower()}_{storm_year}_rcliper_rainfall.png"
