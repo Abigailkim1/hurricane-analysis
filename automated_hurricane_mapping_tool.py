@@ -5,8 +5,8 @@
 # using Tropycal and NOAA's IBTRACS. The user inputs storm name, year, and the desired output location
 # and the function will automatically produces maps of the storm's track, along with windspeed and rainfall measurements. 
 
-
-get_ipython().run_line_magic('pip', 'install tropycal pandas numpy matplotlib cartopy scipy xarray')
+# To be able to run this file, make sure the following packages are installed:
+# tropycal pandas numpy matplotlib cartopy scipy xarray
 
 
 # AUTOMATED HURRICANE MAPPING WORKFLOW
