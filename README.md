@@ -1,4 +1,4 @@
-# hurricane-analysis
+### hurricane-analysis
 Our final project for GEOG 592 (GIS Programming) automating GIS processes for analyzing hurricane data. 
 
 
@@ -22,3 +22,12 @@ This was my attempt at creating one function that the user could input any histo
 Source: https://tropycal.github.io/tropycal/examples/tc_rainfall.html
 Source: https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NA.list.v04r01.csv
 
+
+# automated_rain_wind
+This file is the official historical mapping tool for hurricane rainfall and windspeed data. Given the users input of storm name, year, and the desired output directory, it will create maps for the hurricane track, along with rainfall and windspeed. It sources the rainfall data from tropycal and wind/tracks from NOAA's IBTRACS. 
+Source: https://tropycal.github.io/tropycal/examples/tc_rainfall.html
+Source: https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.NA.list.v04r01.csv
+
+
+# automated_hurricane_mapping_tool
+This is the final automated tool from automated_rain_wind but in a python script file formatting instead of the Jupyter Notebook. 
