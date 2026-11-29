@@ -15,12 +15,14 @@ parser.add_argument("address", help="The address the user wishes to input. Enter
 parser.add_argument("city", help="The city the address is in.")
 parser.add_argument("state", help="The two letter abbreviation for the state the address is in.")
 parser.add_argument("zip", help="The zip code of the address.")
+parser.add_argument("--filename", default="fhz_map", help="filename of the png (default 'fhz_map').")
 
 args = parser.parse_args()
 address = args.address
 city = args.city
 state = args.state
 zip = args.zip
+filename = args.filename
 
 # Using the censusgeocode package to query data from the Census geocoder. 
 # Source: https://pypi.org/project/censusgeocode/
@@ -146,7 +148,9 @@ cx.add_basemap(ax=ax, crs=geom_web.crs, source=cx.providers.Esri.WorldGrayCanvas
 
 # Saving the figure as a png
 fig.savefig(
-    "fhz.png",
+    f"{filename}.png",
     dpi=300,
     bbox_inches="tight"
 )
+
+print(f"Saved to working directory as {filename}.png")
