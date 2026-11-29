@@ -9,7 +9,7 @@
 # tropycal pandas numpy matplotlib cartopy scipy xarray
 
 
-# AUTOMATED HURRICANE MAPPING WORKFLOW
+# Automated Hurricane Mapping Workflow
 # Rainfall: Tropycal
 # Windspeed: NOAA IBTrACS
 
@@ -408,22 +408,42 @@ def map_hurricane(storm_name, storm_year, output_directory):
     }
 
 
-# 3. User Inputs
-# Users only need to change these three values
 
-storm_name = "Sandy"
-storm_year = 2012
-output_directory = (
-    "C:/Users/YourName/Documents/HurricaneMaps"
-)
+# Allows users to enter hurricane information in the terminal.
+import argparse
+
+def main():
+
+    # Create command-line argument parser
+    parser = argparse.ArgumentParser(
+        description=("Generate rainfall and windspeed maps for a specified hurricane.")
+    )
+
+    # Hurricane name
+    parser.add_argument("storm_name", type = str, help = "Name of the hurricane (ex. Sandy)")
+
+    # Hurricane year
+    parser.add_argument("storm_year",type = int, help = "Year the hurricane occurred (ex. 2012)")
+
+    # Output directory
+    parser.add_argument("output_directory", type=str, help="Directory where user wants maps to be saved")
+
+    # Read user inputs from the terminal
+    args = parser.parse_args()
+
+    # Run the hurricane mapping workflow
+    results = map_hurricane(
+        storm_name=args.storm_name,
+        storm_year=args.storm_year,
+        output_directory=args.output_directory
+    )
 
 
+# 4. Run the program
+# This ensures the workflow runs only when the file
+# is executed directly, not when it is imported.
 
-# 4. Run Hurricane Mapping Workflow
+if __name__ == "__main__":
+    main()
 
-results = map_hurricane(
-    storm_name=storm_name,
-    storm_year=storm_year,
-    output_directory=output_directory
-)
 

@@ -3,9 +3,15 @@
 
 # ### Hurricane Projection Using RCLIPER, Holland, IBTRACS, & Storm Surge
 # 
-# This is the finalized workflow for the hurricane projection tool. This workflow combines IBTRACs hurricane tract data, along with RCLIPER rainfall and Holland windspeed projection models to predict the impacts of any given hurricane tract at any given hurricane intensity (category), as measured in terms of rainfall, windspeed, and storm surge. 
+# This is the finalized workflow for the hurricane projection tool. 
+# This workflow combines IBTRACs hurricane tract data, along with RCLIPER rainfall 
+# and Holland windspeed projection models to predict the impacts of any given hurricane 
+# tract at any given hurricane intensity (category), as measured in terms of rainfall, windspeed, and storm surge. 
 # 
-# In theory, this function would work given any futuristic hurricane tract, but as we are not capable of producing new tracts, therefore this workflow merely adapts projected data (rain, wind, and storm surge) onto existing hurricane tracts (sourced from IBTRACS). 
+# In theory, this function would work given any futuristic hurricane tract, 
+# but as we are not capable of producing new tracts, 
+# therefore this workflow merely adapts projected data (rain, wind, and storm surge) 
+# onto existing hurricane tracts (sourced from IBTRACS). 
 
 # This code requires the user installation of the following packages: 
 # numpy 
@@ -14,14 +20,6 @@
 # matplotlib 
 # rasterio 
 # shapely
-
-# In[ ]:
-
-
-get_ipython().run_line_magic('pip', 'install numpy pandas geopandas matplotlib rasterio shapely')
-
-
-# In[ ]:
 
 
 # Hurricane Impact Mapping
@@ -866,28 +864,117 @@ def hurricane_hazard_maps(
     }
 
 
-# ============================================================
-# This is the section where the user can change the variables. 
-# The user can alter the storm name, year, category, and directories. 
 
-# As the raster files are too large to upload onto github, those have to be downloaded by the user separately and the directory path 
-# has to be double checked before starting. 
+# Allows users to enter hurricane information in the terminal.
+import argparse
 
-output_directory = (
-    r"C:/Users/athen/OneDrive/College/Senior/Fall/Geog592/hurricane-analysis")
 
-raster_directory = os.path.join(
-    output_directory,
-    "storm_surge_rasters",
-    "US_SLOSH_MOM_Inundation_v4",
-    "US_SLOSH_MOM_Inundation_v4_20260617"
-)
+def main():
 
-maps = hurricane_hazard_maps(
-    storm_name="HARVEY",
-    storm_year=2017,
-    landfall_category=4,
-    output_directory=output_directory,
-    raster_directory=raster_directory
-)
+    parser = argparse.ArgumentParser(
+        description=("Generate hypothetical hurricane hazard maps for rainfall, windspeed, and storm surge.")
+    )
+
+    # Required user inputs
+    parser.add_argument("storm_name", type=str, help="Name of the Atlantic hurricane (ex. Sandy)"
+    )
+
+    parser.add_argument("storm_year", type=int, help="Year the hurricane occurred (ex. 2012)"
+    )
+
+    parser.add_argument("landfall_category", type=int, choices=[1, 2, 3, 4, 5], help="Hypothetical hurricane category at landfall (1-5)"
+    )
+
+    parser.add_argument("output_directory", type=str, help="Directory where user would like the three maps to be saved")
+
+    # Optional SLOSH raster directory
+    parser.add_argument(
+        "--raster-directory",
+        type=str,
+        default=None,
+        help="Directory containing the downloaded SLOSH raster files"
+    )
+
+    # Optional modeling parameters
+    parser.add_argument(
+        "--grid-spacing",
+        type=float,
+        default=0.1,
+        help="Grid spacing in degrees (default: 0.1)"
+    )
+
+    parser.add_argument(
+        "--map-margin",
+        type=float,
+        default=2.5,
+        help="Map margin in degrees (default: 2.5)"
+    )
+
+    parser.add_argument(
+        "--hours-before-landfall",
+        type=float,
+        default=12,
+        help="Hours of track displayed before landfall (default: 12)"
+    )
+
+    parser.add_argument(
+        "--hours-after-landfall",
+        type=float,
+        default=100,
+        help="Hours of track displayed after landfall (default: 100)"
+    )
+
+    parser.add_argument(
+        "--intensity-duration",
+        type=float,
+        default=48,
+        help="Duration of hypothetical storm intensity in hours (default: 48)"
+    )
+
+    parser.add_argument(
+        "--max-raster-dimension",
+        type=int,
+        default=3000,
+        help="Maximum cropped raster dimension (default: 3000)"
+    )
+
+    args = parser.parse_args()
+
+    # Convert output directory to a Path
+    output_directory = Path(args.output_directory)
+
+    # If the user does not specify a raster directory, use the default folder structure within the output directory.
+    if args.raster_directory is None:
+
+        raster_directory = (
+            output_directory
+            / "storm_surge_rasters"
+            / "US_SLOSH_MOM_Inundation_v4"
+            / "US_SLOSH_MOM_Inundation_v4_20260617"
+        )
+
+    else:
+
+        raster_directory = Path(args.raster_directory)
+
+    # Run the hurricane hazard mapping workflow
+    maps = hurricane_hazard_maps(
+        storm_name=args.storm_name,
+        storm_year=args.storm_year,
+        landfall_category=args.landfall_category,
+        output_directory=output_directory,
+        raster_directory=raster_directory,
+        grid_spacing=args.grid_spacing,
+        map_margin=args.map_margin,
+        hours_before_landfall=args.hours_before_landfall,
+        hours_after_landfall=args.hours_after_landfall,
+        intensity_duration=args.intensity_duration,
+        max_raster_dimension=args.max_raster_dimension
+    )
+
+
+# Run the program only when this file is executed directly.
+if __name__ == "__main__":
+    main()
+
 
