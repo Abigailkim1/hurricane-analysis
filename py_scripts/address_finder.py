@@ -5,12 +5,23 @@ import requests
 import matplotlib.pyplot as plt
 import contextily as cx
 import pandas as pd
+import argparse
+
+parser = argparse.ArgumentParser(
+    description = "A program that finds and displays the FEMA Flood Hazard Zone for an address."
+)
+parser.add_argument("address", help="The address the user wishes to input. Enter in quotes.")
+parser.add_argument("city", help="The city the address is in.")
+parser.add_argument("state", help="The two letter abbreviation for the state the address is in.")
+parser.add_argument("zip", help="The zip code of the address.")
+
+args = parser.parse_args()
+address = args.address
+city = args.city
+state = args.state
+zip = args.zip
 
 print("Querying address coordinates")
-address = "53 Hobucken School Road"
-city = "Hobucken"
-state = "NC"
-zip = "28537"
 
 result = cg.address(address, city=city, state=state, zip=zip, returntype='locations')
 coords = result[0]['coordinates']
@@ -121,3 +132,10 @@ point.plot(ax=ax, color="black", markersize=125, marker='*', label=address)
 ax.set_title(f"Flood hazard zone for selected address")
 ax.legend(loc="best")
 cx.add_basemap(ax=ax, crs=geom_web.crs, source=cx.providers.Esri.WorldGrayCanvas)
+
+# Saving the figure as a png
+fig.savefig(
+    "fhz.png",
+    dpi=300,
+    bbox_inches="tight"
+)
