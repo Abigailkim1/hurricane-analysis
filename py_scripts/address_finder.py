@@ -7,6 +7,7 @@ import contextily as cx
 import pandas as pd
 import argparse
 
+# Code to accept arguments. 
 parser = argparse.ArgumentParser(
     description = "A program that finds and displays the FEMA Flood Hazard Zone for an address."
 )
@@ -21,14 +22,18 @@ city = args.city
 state = args.state
 zip = args.zip
 
+# Using the censusgeocode package to query data from the Census geocoder. 
+# Source: https://pypi.org/project/censusgeocode/
+# Takes an address and returns point coordinates
 print("Querying address coordinates")
-
 result = cg.address(address, city=city, state=state, zip=zip, returntype='locations')
 coords = result[0]['coordinates']
 x = coords['x']
 y = coords['y']
 string = f"{x}, {y}"
 
+# Setting up the framework to query data from the NFHL API. 
+# Source: Professor Javier's code. 
 print("Querying NFHL data")
 url = (
     "https://hazards.fema.gov/arcgis/rest/services/"
@@ -55,6 +60,9 @@ def query_fema(params):
 
     return data
 
+# Querying the geometry that overlaps with the point data extracted from the address. 
+# Some of this code is redundant becuase we are only querying one zone.
+# But I was worried about things breaking if I changed it. 
 id_data = query_fema({
     "geometryType": "esriGeometryPoint", # using the bounding box method, this we might want to change if we decide to do request the data based on another shape, but we would have to test it. 
     "geometry": string,
@@ -90,17 +98,20 @@ for object_id in object_ids:
 geom = gpd.GeoDataFrame.from_features(features, crs="EPSG:4326")
 print('Finished the loop and made the gpd :)')
 
-# Very roundabout way to convert the address point to the right CRS
+# Very roundabout way to convert the address point to the right CRS.
 d = {'col1': ['address point'], 'wkt': [f'POINT ({x} {y})']}
 df = pd.DataFrame(d)
 gs = gpd.GeoSeries.from_wkt(df['wkt'])
 gdf = gpd.GeoDataFrame(df, geometry=gs, crs='EPSG:4326')
 point = gdf.to_crs(epsg=3857)
 
+# Making a map. 
 print("Making map")
 geom_web = geom.to_crs(epsg=3857) ## force webmercator 3857 into the crs just to make it easier for the tiles
 flood_zone = str(geom['FLD_ZONE'].iloc[0])
 subtype = str(geom['ZONE_SUBTY'].iloc[0])
+
+# Code to change the color of the map depending on what flood hazard zone it is.
 zone_colors = {'A': 'red',
          'AE': 'red',
          'AH': 'red',
