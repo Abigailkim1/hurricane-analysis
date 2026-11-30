@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Hurricane Analysis</title>
+    <style>
+        body {
+            background-color: #e8f2f8;
+            color: #263b4b;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h1 {color: #123c59; font-size: 36px;}
+        h2 {color: #174d70; font-size: 25px; border-bottom: 1px solid #9dbdce; margin-top: 30px;}
+        h3 {color: #286c80; font-size: 20px;}
+        a {color: #165c91;}
+        pre {
+            background-color: #ffffff;
+            color: #263b4b;
+            padding: 12px;
+            border: 1px solid #9dbdce;
+            overflow-x: auto;
+        }
+        img {width: 600px; max-width: 100%;}
+    </style>
+</head>
+
+<body>
+    <h1>Results and Evaluation</h1>
+    <p>GEOG 592: GIS Programming | Fall 2026</p>
+    <p>Abigail Kim, Maren Kloempken, and Antoaneta Chakarova</p>
+    <h2>Flood Hazard Zone Maps</h2>
+    <h3>County-wide map</h3>
+    <p>What it shows: Selected flood hazard zones for the county a user inputs. The following zones were included:
+        <ul>
+            <li>A - 1% Annual Chance of Flooding (no detailed base flood elevations)</li>
+            <li>AE - 1% Annual Chance of Flooding (with BFE) </li>
+            <li>AH - 1% Annual Chance of 1-3ft Ponding, with BFE</li>
+            <li>AO - 1% Annual Chance of 1-3ft Sheet Flow Flooding, with Depth</li>
+            <li>V and VE - coastal high risk </li>
+            <li>X shaded - 0.2% - 1% risk of flooding </li>
+        </ul>
+    All the zones beginning with 'A' have a 1% annual chance of flooding and were lumped together in the map. 
+    Zones V and VE were also lumped together in a category. 
+    Only the zones that had a 0.2% chance of flooding for zone X were included because this was the most common category. 
+    Zone X also includes unshaded areas of minimal flood risk, so it was important to filter only for a specific subtype of zone X. 
+    </p>
+    <p>How it was checked: This tool was checked using FEMA's ArcGIS map of the flood zones, found here: https://gis-fema.hub.arcgis.com/datasets/flood-hazard-zones-1/about 
+    </p>
+    <p>Limitations: The code for this tool is very slow. In order to querying data from the NFHL API without an error, 
+        I had to use Professor Javier's code, which queries the IDs for the flood zones that overlap with the selected geometry, 
+        and then loops throught the IDs to query each zone individually. In the future, I would try to make this process faster. 
+        As a consquence of slow code, only some flood hazard designations are included. I chose the ones I believed were the most important for visualizing flood risk. 
+        Additionally, I hoped to overlap this layer with the rainfall data, but that proved too difficult for the scope of this project. 
+        I had also initially hope to include the zones in the map of the hurricane's path but moved away from that approach becuase the zones are too small to see at that scale.
+    </p>
+</body>
+</html>
