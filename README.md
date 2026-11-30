@@ -1,6 +1,7 @@
 # hurricane-analysis
 Our final project for GEOG 592 (GIS Programming) automating GIS processes for analyzing hurricane data. 
-Abigail Kim, Maren Kloempken, and Antoaneta Chakarova
+
+Group members: Abigail Kim, Maren Kloempken, and Antoaneta Chakarova
 
 ## Project Overview
 
