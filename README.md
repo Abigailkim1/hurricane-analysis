@@ -10,4 +10,4 @@ This project develops an automated Python workflow for mapping historical and hy
 ## Project Documentation
 
 - [Project Overview and Instructions](index.html): Methods, required packages, data sources, running instructions, usage examples, and contributions.
-- [Results and Evaluation](results.html): Project outputs, interpretation, evaluation, and limitations.
+- [Results and Evaluation](results/results.html): Project outputs, interpretation, evaluation, and limitations. 
